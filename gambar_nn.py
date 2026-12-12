@@ -52,3 +52,22 @@ with torch.no_grad():
     teka = model(X_uji_t).argmax(dim=1).numpy()
 print("Jawapan sebenar:", y_uji[:10])
 print("Tekaan AI      :", teka[:10])
+
+
+import matplotlib.pyplot as plt
+
+# 8. Cari gambar yang AI silap
+with torch.no_grad():
+    teka = model(X_uji_t).argmax(dim=1).numpy()
+
+salah = (teka != y_uji).nonzero()[0]
+print("Jumlah silap:", len(salah), "daripada", len(y_uji))
+
+plt.figure(figsize=(10, 4))
+for i, idx in enumerate(salah[:10]):
+    plt.subplot(2, 5, i + 1)
+    plt.imshow(X_uji[idx].reshape(8, 8), cmap="gray_r")
+    plt.title(f"Betul {y_uji[idx]}, AI {teka[idx]}")
+    plt.axis("off")
+plt.tight_layout()
+plt.show()
